@@ -33,6 +33,7 @@ packages/
 
 # Rust
 target/
+dist/
 
 # .NET
 bin/
