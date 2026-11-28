@@ -30,6 +30,9 @@ Thumbs.db
 node_modules/
 packages/
 
+# Rust
+target/
+
 # .NET
 bin/
 obj/
