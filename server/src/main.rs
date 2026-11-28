@@ -2,7 +2,7 @@ use actix_web::{get, post, web, App, HttpResponse, HttpServer, Responder};
 
 #[get("/api/v1/health")]
 async fn hello() -> impl Responder {
-    HttpResponse::Ok().body("Hello world!")
+    HttpResponse::Ok().body("OK")
 }
 
 #[post("/api/v1/signin")]
@@ -20,7 +20,7 @@ async fn main() -> std::io::Result<()> {
         App::new()
             .service(hello)
             .service(echo)
-            .route("/api", web::get().to(manual_hello))
+            .route("/api/v1/signin", web::get().to(manual_hello))
     })
     .bind(("127.0.0.1", 20011))?
     .run()
