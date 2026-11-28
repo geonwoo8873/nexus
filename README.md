@@ -1,6 +1,8 @@
 # Registry HomeLab
 
-
+<p align="center">
+  <img src="./docs/img/registry-banner.png" alt="registry-homlab" width="100%">
+</p>
 
 # 1. Rust Web
 
