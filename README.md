@@ -6,7 +6,7 @@
 
 # 1. Rust Web
 
-# 2. Go Server
+# 2. Rust Server
 
 # 3. Infra
 
@@ -40,4 +40,4 @@
 ## 3.2 Kubernetes
 
 
-# 4. Utility Tools
+# 4. Go Utility Tools
