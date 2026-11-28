@@ -1,17 +1,25 @@
 use actix_web::{get, post, web, App, HttpResponse, HttpServer, Responder};
+// use postgres::{Client, NoTls};
 
 #[get("/api/v1/health")]
 async fn hello() -> impl Responder {
     HttpResponse::Ok().body("OK")
 }
 
+struct SignInRequest {
+    email: String,
+    password: String,
+}
+
 #[post("/api/v1/signin")]
-async fn echo(req_body: String) -> impl Responder {
-    HttpResponse::Ok().body(req_body)
+async fn echo(req_body: web::Json<SignInRequest>) -> impl Responder {
+    HttpResponse::Ok().json(&*req_body)
 }
 
 async fn manual_hello() -> impl Responder {
-    HttpResponse::Ok().body("Hey there!")
+    HttpResponse::Ok().body(
+        ""
+    )
 }
 
 #[actix_web::main]
