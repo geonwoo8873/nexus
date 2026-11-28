@@ -13,17 +13,20 @@ fn App() -> Html {
         }
     };
 
+    // 반드시 최상위 div나 fragment로 감싸야 한다. 
+    // [구조: html! {<div> ... </div>} 또는 html! {<> ... </>}]
     html! {
-        // 반드시 최상위 div내에 모든 내용을 감싸야 한다. [구조: html! {<div> ... </div>}]
-        <div>
-            <SignIn />
+        <>
             <div>
-                <h1>{ "Counter App" }</h1>
-            </div>
+                <SignIn />
+                <div>
+                    <h1>{ "Counter App" }</h1>
+                </div>
 
-            <button {onclick}>{ "+1" }</button>
-            <p>{ *counter }</p>
-        </div>
+                <button {onclick}>{ "+1" }</button>
+                <p>{ *counter }</p>
+            </div>
+        </>
     }
 }
 
