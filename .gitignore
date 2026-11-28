@@ -34,6 +34,7 @@ packages/
 # Rust
 target/
 dist/
+Cargo.lock
 
 # .NET
 bin/
@@ -62,3 +63,4 @@ out/
 *.nar
 !gradle/wrapper/gradle-wrapper.jar
 !.mvn/wrapper/maven-wrapper.jar
+server/Cargo.lock
