@@ -1,12 +1,12 @@
-# Registry HomeLab
+# Nexus
 
-<p align="center">
+<!-- <p align="center">
   <img src="./docs/img/registry-banner.png" alt="registry-homlab" width="100%">
-</p>
+</p> -->
 
-# 1. Rust Web
+# 1. Web
 
-# 2. Rust Server
+# 2. Server
 
 # 3. Infra
 
@@ -40,4 +40,4 @@
 ## 3.2 Kubernetes
 
 
-# 4. Go Utility Tools
+# 4. Contoller
