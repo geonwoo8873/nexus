@@ -1,8 +1,8 @@
 # Nexus
 
-<!-- <p align="center">
-  <img src="./docs/img/registry-banner.png" alt="registry-homlab" width="100%">
-</p> -->
+<p align="center">
+  <img src="./docs/img/nexus-banner.png" alt="registry-homlab" width="100%">
+</p>
 
 # 1. Web
 
