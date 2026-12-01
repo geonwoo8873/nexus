@@ -4,9 +4,19 @@
   <img src="./docs/img/nexus-banner.png" alt="registry-homlab" width="100%">
 </p>
 
-Nexus는 유휴 PC 자원을 활용하여 스토리지와 컴퓨팅 리소스를 분산 관리하는 개인 클라우드 플랫폼 프로젝트입니다. 단일 개발 PC에 의존하지 않고 여러 장비의 자원을 통합하여 보다 효율적인 개발 및 운영 환경을 구축하는 것을 목표로 합니다.
+Nexus는 유휴 PC의 자원을 활용하여 스토리지와 컴퓨팅 리소스를 통합 관리하는 개인 클라우드 플랫폼 프로젝트입니다.
 
-Nexus is a personal cloud platform designed to make use of idle computing resources. By connecting multiple machines, Nexus aims to provide distributed storage, container management, and resource orchestration in a lightweight homelab environment.
+단일 장비에 의존하는 개발 환경에서 벗어나 여러 장비의 자원을 하나의 플랫폼으로 연결하고, 스토리지·컨테이너·레지스트리 서비스를 제공하는 것을 목표로 합니다.
+
+현재 Controller Core를 중심으로 Compute, Storage, Registry 서비스를 설계 및 개발 중입니다.
+
+---
+
+Nexus is a personal cloud platform project that utilizes the resources of idle PCs to provide integrated management of storage and computing assets.
+
+It aims to move beyond development environments that rely on a single machine by connecting resources from multiple devices into a unified platform, offering services for storage, containers, and registries.
+
+Currently, the project is in the design and development phase, with a focus on the Controller Core, alongside Compute, Storage, and Registry services.
 
 
 # 1. Web
