@@ -1,17 +1,9 @@
--- 1. Password는 반드시 요청 받은 값에서 해시 처리 후 저장하도록 해야한다. [권장: SHA-256]
+-- 현재 버전: v1
+-- Password는 해시 처리 후 저장하도록 개선한다.
+-- 적용 알고리즘은 추후 조사 및 검토 후 결정한다.
 CREATE TABLE users (
     id BIGINT PRIMARY KEY,
     email VARCHAR(320) NOT NULL UNIQUE,
-    created_at TIMESTAMP NOT NULL
+    password VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
-
-CREATE TABLE orders (
-    id BIGINT PRIMARY KEY,
-    user_id BIGINT NOT NULL,
-    status VARCHAR(20) NOT NULL,
-    created_at TIMESTAMP NOT NULL,
-    CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id)
-);
-
-CREATE INDEX idx_orders_user_created
-    ON orders (user_id, created_at DESC);
