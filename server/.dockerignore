@@ -1,0 +1,9 @@
+# 공통 제외 파일 리스트
+.dockerignore
+*.exe
+
+# 개발 환경 기준 제외 파일 리스트
+Dockerfile.dev
+
+# Release 기준 제외 파일 리스트
+Dockerfile
