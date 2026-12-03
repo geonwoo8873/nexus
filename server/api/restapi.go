@@ -10,7 +10,11 @@ import (
 func SetupRestAPI() *gin.Engine {
 	router := gin.Default()
 
-	log.Printf("%v Starting Rest API Go : gin", time.Now())
+	if router == nil {
+		log.Fatalf("%v | Failed to initialize Rest API Go : gin", time.Now())
+	}
+
+	log.Printf("%v | Rest API Go : gin initialized successfully", time.Now())
 
 	return router
 }
