@@ -9,8 +9,9 @@ import (
 )
 
 func ConnectSQLClient() {
-	db, err := sql.Open("postgres", "user=username dbname=mydb sslmode=disable")
+	db, err := sql.Open("postgres", "user=postgres dbname=devdb sslmode=disable")
 	if err != nil {
+		log.Printf("%v Connecting Fail to SQL database", time.Now())
 		panic(err)
 	}
 
