@@ -52,6 +52,17 @@ Currently, the project is in the design and development phase, with a focus on t
 # ------------------------------------------------------------------------------
 ```
 
+```yaml
+#------------------------------------------------------------------------------------------------------
+# Kubernetes Design Architecture
+# This file defines the development environment for the project using Docker Compose.
+# 
+# PostgreSQL         --> statefulSet + PVC + Service + Job [Option: Init SQL Scripts + Health Check]
+# Server Application --> Deployment + Service [Option: Health Check]
+# Web Application    --> Deployment + Service
+#------------------------------------------------------------------------------------------------------
+```
+
 ## 3.2 Kubernetes
 
 
