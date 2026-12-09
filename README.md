@@ -31,39 +31,41 @@ Currently, the project is in the design and development phase, with a focus on t
 # ------------------------------------------------------------------------------
 # Dockerfile.dev
 # ------------------------------------------------------------------------------
-# Purpose:
-# - Local Development
-# - Docker Compose Development Environment
-# - Kubernetes Local Test Environment
+# 목적:
+# - 로컬 개발
+# - Docker Compose 개발 환경
+# - Kubernetes 로컬 테스트 환경
 #
-# Notes:
-# 1. This Dockerfile prioritizes developer productivity, debugging and
-#    build validation over image size optimization.
+# 참고 사항:
+# 1. 본 Dockerfile은 이미지 크기 최적화보다 개발자 생산성, 디버깅,
+#    그리고 빌드 검증에 우선순위를 둡니다.
 #
-# 2. Production-grade optimization such as aggressive multi-stage reduction,
-#    binary stripping and runtime minimization is handled separately in
-#    Dockerfile.prod.
+# 2. 다중 단계(multi-stage) 빌드를 통한 이미지 축소, 바이너리 스트리핑,
+#    런타임 최소화 등 운영 환경을 위한 최적화 작업은
+#    Dockerfile.prod에서 별도로 처리합니다.
 #
-# 3. Environment variables and secrets are managed through external
-#    configuration and are intended to remain identical across environments
-#    whenever possible.
+# 3. 환경 변수 및 비밀 정보(secrets)는 외부 설정을 통해 관리하며,
+#    가능한 한 모든 환경에서 동일하게 유지되도록 구성합니다.
 #
-# 4. Deployment and operational procedures are documented separately.
+# 4. 배포 및 운영 절차는 별도의 문서로 정리되어 있습니다.
 # ------------------------------------------------------------------------------
-```
-
-```yaml
-#------------------------------------------------------------------------------------------------------
-# Kubernetes Design Architecture
-# This file defines the development environment for the project using Docker Compose.
-# 
-# PostgreSQL         --> statefulSet + PVC + Service + Job [Option: Init SQL Scripts + Health Check]
-# Server Application --> Deployment + Service [Option: Health Check]
-# Web Application    --> Deployment + Service
-#------------------------------------------------------------------------------------------------------
 ```
 
 ## 3.2 Kubernetes
 
+```md
+#----------------------------------------------------------------------------------------------------------------------------------
+# 쿠버네티스(Kubernetes) 설계 아키텍처
+# 이 파일은 Docker Compose를 사용하여 프로젝트의 개발 환경을 정의합니다.
+#
+# PostgreSQL         --> StatefulSet + PVC + Service + Job [옵션: 초기화 SQL 스크립트 + 상태 확인(Health Check)]
+# 서버 애플리케이션    --> Deployment + Service [옵션: 상태 확인(Health Check)]
+# 웹 애플리케이션      --> Deployment + Service
+#----------------------------------------------------------------------------------------------------------------------------------
+# Private MCP Docker Hub
+# Docker Hub         --> StatefulSet + Job [Cosign 키를 통한 검증] [옵션: 키 생성 = ./util/docker-registry-key.sh]
+# https://hub.docker.com/r/mcp/dockerhub
+#----------------------------------------------------------------------------------------------------------------------------------
+```
 
 # 4. Contoller
