@@ -4,20 +4,14 @@
   <img src="./docs/img/nexus-banner.png" alt="registry-homlab" width="100%">
 </p>
 
+> [!NOTE]
+> If you would like to view this in English, you can do so via [README.en.md](./docs/localization/README.en.md).
+
 Nexus는 유휴 PC의 자원을 활용하여 스토리지와 컴퓨팅 리소스를 통합 관리하는 개인 클라우드 플랫폼 프로젝트입니다.
 
 단일 장비에 의존하는 개발 환경에서 벗어나 여러 장비의 자원을 하나의 플랫폼으로 연결하고, 스토리지·컨테이너·레지스트리 서비스를 제공하는 것을 목표로 합니다.
 
 현재 Controller Core를 중심으로 Compute, Storage, Registry 서비스를 설계 및 개발 중입니다.
-
----
-
-Nexus is a personal cloud platform project that utilizes the resources of idle PCs to provide integrated management of storage and computing assets.
-
-It aims to move beyond development environments that rely on a single machine by connecting resources from multiple devices into a unified platform, offering services for storage, containers, and registries.
-
-Currently, the project is in the design and development phase, with a focus on the Controller Core, alongside Compute, Storage, and Registry services.
-
 
 # 1. Web
 
@@ -33,7 +27,7 @@ Currently, the project is in the design and development phase, with a focus on t
 # ------------------------------------------------------------------------------
 # 목적:
 # - 로컬 개발
-# - Docker Compose 개발 환경
+# - Docker Compose 개발 환경 [Option: `개발 PC` --> `노트북 PC` = Context 생성 및 사용]
 # - Kubernetes 로컬 테스트 환경
 #
 # 참고 사항:
@@ -61,12 +55,13 @@ Currently, the project is in the design and development phase, with a focus on t
 # Common-Secret      --> Secret
 # Common-Volume      --> ?
 # --------------------------------------------------------------------------------------------------------------
-# PostgreSQL         --> StatefulSet + PVC + Service + Job [Option: 초기화 SQL 스크립트 + 상태 확인(Health Check)]
+# PostgreSQL        --> StatefulSet + PVC + Service + Job [Option: 초기화 SQL 스크립트 + 상태 확인(Health Check)]
 # 서버 애플리케이션    --> Deployment + Service [Option: 상태 확인(Health Check)]
 # 웹 애플리케이션      --> Deployment + Service
-# Core Contoller     --> Deployment + Service 
+# Core Contoller     --> Deployment + PVC + Service + Job
 # --------------------------------------------------------------------------------------------------------------
-# Harbor             --> StatefulSet + PVC + Service [Option: Init SQL Scripts + Health Check]
+# Harbor                    --> StatefulSet + PVC + Service [Option: Init SQL Scripts + Health Check]
+# GitHub Container Register --> ?
 # --------------------------------------------------------------------------------------------------------------
 ```
 
