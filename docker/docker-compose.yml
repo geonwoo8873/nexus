@@ -1,11 +1,11 @@
-#------------------------------------------------------------------------------------------------------
+#----------------------------------------------------------------------------------------------------------------------------------
 # Kubernetes Design Architecture
 # This file defines the development environment for the project using Docker Compose.
 # 
 # PostgreSQL         --> statefulSet + PVC + Service + Job [Option: Init SQL Scripts + Health Check]
 # Server Application --> Deployment + Service [Option: Health Check]
 # Web Application    --> Deployment + Service
-#------------------------------------------------------------------------------------------------------
+#----------------------------------------------------------------------------------------------------------------------------------
 
 services:
   # server:
