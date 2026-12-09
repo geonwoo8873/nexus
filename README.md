@@ -45,17 +45,17 @@ Nexus는 유휴 PC의 자원을 활용하여 스토리지와 컴퓨팅 리소스
 
 ```md
 # 쿠버네티스(Kubernetes) 설계 아키텍처:
-# Common-ConfigMap   --> ConfigMap
-# Common-Secret      --> Secret
-# Common-Volume      --> ?
+# Common-ConfigMap    --> ConfigMap
+# Common-Secret       --> Secret
+# Common-Volume       --> ?
 #
-# PostgreSQL        --> StatefulSet + PVC + Service + Job [Option: 초기화 SQL 스크립트 + 상태 확인(Health Check)]
-# 서버 애플리케이션    --> Deployment + Service [Option: 상태 확인(Health Check)]
-# 웹 애플리케이션      --> Deployment + Service
-# Core Contoller     --> Deployment + PVC + Service + Job
+# PostgreSQL          --> StatefulSet + PVC + Service + Job [Option: 초기화 SQL 스크립트 + 상태 확인(Health Check)]
+# Server Application  --> Deployment + Service [Option: 상태 확인(Health Check)]
+# Web Application     --> Deployment + Service
+# Core Contoller      --> Deployment + PVC + Service + Job
 #
-# Harbor                    --> StatefulSet + PVC + Service [Option: Init SQL Scripts + Health Check]
-# GitHub Container Register --> ?
+# Harbor              --> StatefulSet + PVC + Service [Option: Init SQL Scripts + Health Check]
+# Nexus               --> statefulSet + PVC + Service [Option: Init SQL Scripts + Health Check]
 ```
 
 # 4. Contoller
