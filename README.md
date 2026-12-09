@@ -54,18 +54,20 @@ Currently, the project is in the design and development phase, with a focus on t
 ## 3.2 Kubernetes
 
 ```md
-#----------------------------------------------------------------------------------------------------------------------------------
+#--------------------------------------------------------------------------------------------------------------
 # 쿠버네티스(Kubernetes) 설계 아키텍처
-# 이 파일은 Docker Compose를 사용하여 프로젝트의 개발 환경을 정의합니다.
-#
-# PostgreSQL         --> StatefulSet + PVC + Service + Job [옵션: 초기화 SQL 스크립트 + 상태 확인(Health Check)]
-# 서버 애플리케이션    --> Deployment + Service [옵션: 상태 확인(Health Check)]
+#--------------------------------------------------------------------------------------------------------------
+# Common-ConfigMap   --> ConfigMap
+# Common-Secret      --> Secret
+# Common-Volume      --> ?
+#--------------------------------------------------------------------------------------------------------------
+# PostgreSQL         --> StatefulSet + PVC + Service + Job [Option: 초기화 SQL 스크립트 + 상태 확인(Health Check)]
+# 서버 애플리케이션    --> Deployment + Service [Option: 상태 확인(Health Check)]
 # 웹 애플리케이션      --> Deployment + Service
-#----------------------------------------------------------------------------------------------------------------------------------
-# Private MCP Docker Hub
-# Docker Hub         --> StatefulSet + Job [Cosign 키를 통한 검증] [옵션: 키 생성 = ./util/docker-registry-key.sh]
-# https://hub.docker.com/r/mcp/dockerhub
-#----------------------------------------------------------------------------------------------------------------------------------
+# Core Contoller     --> Deployment + Service 
+#--------------------------------------------------------------------------------------------------------------
+# Harbor             --> StatefulSet + PVC + Service [Option: Init SQL Scripts + Health Check]
+#--------------------------------------------------------------------------------------------------------------
 ```
 
 # 4. Contoller
