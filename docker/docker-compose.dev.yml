@@ -1,11 +1,11 @@
-#------------------------------------------------------------------------------------------------------
+#----------------------------------------------------------------------------------------------------------------------------------
 # Kubernetes Design Architecture
 # This file defines the development environment for the project using Docker Compose.
 # 
 # PostgreSQL         --> statefulSet + PVC + Service + Job [Option: Init SQL Scripts + Health Check]
 # Server Application --> Deployment + Service [Option: Health Check]
 # Web Application    --> Deployment + Service
-#------------------------------------------------------------------------------------------------------
+#----------------------------------------------------------------------------------------------------------------------------------
 
 services:
   # server:
@@ -25,13 +25,11 @@ services:
   postgres:
     image: postgres:15.20-alpine3.24
     restart: always
-    container_name: postgres-dev
-    env_file:
-      - ".env.dev"
+    container_name: postgres-release
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_DB: devdb
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: mydb
     volumes:
       - ../sql:/docker-entrypoint-initdb.d
     ports:
