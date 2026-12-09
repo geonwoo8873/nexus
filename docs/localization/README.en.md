@@ -20,9 +20,6 @@ Currently, the project is in the design and development phase, with a focus on t
 ## 3.1 Docker
 
 ```md
-# -------------------------------------------------------------------------------
-# Dockerfile.dev
-# -------------------------------------------------------------------------------
 # Purpose:
 # - local development
 # - Docker Compose development environment [Option: `Development PC` --> `Laptop PC` = Context creation and use]
@@ -40,27 +37,24 @@ Currently, the project is in the design and development phase, with a focus on t
 # Configure it to remain the same across all environments as much as possible.
 #
 # 4. Distribution and operation procedures are organized in separate documents.
-# -------------------------------------------------------------------------------
 ```
 
 ## 3.2 Kubernetes
 
 ```md
-# --------------------------------------------------------------------------------------------------------------
 # Kubernetes Architectural Design
-# --------------------------------------------------------------------------------------------------------------
+
 # Common-ConfigMap   --> ConfigMap
 # Common-Secret      --> Secret
 # Common-Volume      --> ?
-# --------------------------------------------------------------------------------------------------------------
+
 # PostgreSQL         --> StatefulSet + PVC + Service + Job [Option: Initialization SQL scripts + Health check]
 # Server Application --> Deployment + Service [Option: Health check]
 # Web Application    --> Deployment + Service
 # Core Controller    --> Deployment + PVC + Service + Job
-# --------------------------------------------------------------------------------------------------------------
+
 # Harbor                    --> StatefulSet + PVC + Service [Option: Initialization SQL scripts + Health check]
 # GitHub Container Registry --> ?
-# --------------------------------------------------------------------------------------------------------------
 ```
 
 # 4. Contoller
