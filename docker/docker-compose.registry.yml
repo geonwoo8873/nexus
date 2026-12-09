@@ -1,0 +1,40 @@
+#-------------------------------------------------------------------------------------------------
+# Private Harbor Registry
+# This file defines the Harbor registry service for the project using Docker Compose.
+# Harbor registry will be used to store and manage Docker images privately within the project.
+# 
+# Harbor      --> statefulSet + PVC + Service [Option: Init SQL Scripts + Health Check]
+# Nexus       --> statefulSet + PVC + Service [Option: Init SQL Scripts + Health Check]
+#-------------------------------------------------------------------------------------------------
+
+services:
+  # registry:
+  #   image: bitnamicharts/harbor:sha256-e262907a6dae5c51d268fedf0e6d528029d5314bae92a61aed1657f04e6ee681
+  #   restart: always
+  #   container_name: private-harbor-registry
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   environment:
+  #     - REGISTRY_STORAGE_FILESYSTEM_ROOTDIRECTORY=/var/lib/registry
+  #   volumes:
+  #     - ./data:/var/lib/registry
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:80"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  
+  nexus:
+    image: sonatype/nexus3:3.98.4-alpine
+    restart: always
+    container_name: private-nexus
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./nexus-data:/nexus-data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
