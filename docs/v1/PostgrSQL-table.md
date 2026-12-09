@@ -41,7 +41,7 @@ CREATE TABLE files (
 | ---------- | ---------- | ------------------------------------ | ------------------------------------------------------ |
 | id         | BIGINT     | -                                    | 파일의 고유한 아이디 번호 생성                         |
 | filename   | VARCHAR    | `/api/v1/storage/{:filename}{:type}` | -                                                      |
-| filepath   | VARCHAR    | -                                    | -                                                      |
+| filepath   | VARCHAR    | `/api/v1/storage/{:filepath}`        | -                                                      |
 | file_type  | ENUM       | -                                    | 사용자의 행동에 따라 Upload와 Result(`Download`)       |
 | created_at | TIMESTAMPE | -                                    | 파일이 업로드 완료된 시간과 기타 행위에 대한 시간 기록 |
 
@@ -51,6 +51,7 @@ CREATE TABLE files (
 ```go
 router.POST("/api/v1/docker/*")
 router.GET("/api/v1/docker/*")
+router.DELETE("/api/v1/docker/*")
 ```
 
 ```sql
@@ -71,9 +72,9 @@ CREATE TABLE containers (
 | NAME           | TYPE      | API                                            | DESCRIPTION                                                                                                         |
 | -------------- | --------- | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
 | id             | BIGINT    | -                                              | 고유한 Container 번호 생성                                                                                          |
-| name           | VARCHAR   | POST /api/v1/docker/instance/{:contianer-name} | 컨테이너가 생성되면 중복 데이터 검증 혹은 삭제되었을 시 데이터 삭제 검증                                            |
-| image          | VARCHAR   | POST /api/v1/docker/image/{:image-name}        | 이미지가 생성되면 중복 데이터 검증 혹은 삭제되었을 시 데이터 삭제 검증                                              |
+| name           | VARCHAR   | POST /api/v1/docker/instance/{:contianer_name} | 컨테이너가 생성되면 중복 데이터 검증 혹은 삭제되었을 시 데이터 삭제 검증                                            |
+| image          | VARCHAR   | POST /api/v1/docker/image/{:image_name}        | 이미지가 생성되면 중복 데이터 검증 혹은 삭제되었을 시 데이터 삭제 검증                                              |
 | host_port      | INT       | POST /api/v1/docker/host/{:port}               | 사용자가 컨테이너통해 접근하는한 Port                                                                               |
 | container_port | INT       | -                                              | 기본적으로 컨테이너의 포트는 공개되지 않도록 하는 것이 우선이지만 사용자의 추가 설정으로 노출될 수 있도록 해야한다. |
-| status         | ENUM      | -                                              | 컨테이너의 기본적인 시각적 상태 정보를 제공                                                                         |
+| status         | ENUM      | GET /api/v1/docker/{:container}                | 컨테이너의 기본적인 시각적 상태 정보를 제공                                                                         |
 | create_at      | TIMESTAMP | -                                              | 컨테이너의 생성과 삭제 시간을 기록할 수 있도록 정의                                                                 |
