@@ -6,7 +6,5 @@ import (
 
 func main() {
 	api.ConnectSQLClient()
-
-	router := api.SetupRestAPI()
-	router.Run(":8080")
+	api.SetupRestAPI()
 }

@@ -18,3 +18,9 @@ func SetupRestAPI() *gin.Engine {
 
 	return router
 }
+
+func RunRestAPI(router *gin.Engine, port string) {
+	log.Printf("%v | Running Rest API Go on port %s", time.Now(), port)
+
+	router.Run(":" + port)
+}
