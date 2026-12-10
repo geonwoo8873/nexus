@@ -1,1 +1,20 @@
 @inherits LayoutComponentBase
+
+<header>
+    <nav>
+        <NavLink href="/signin/user" class="user-signin">Signin</NavLink>
+        <NavLink href="/register/user" class="user-register">Register</NavLink>
+    </nav>
+</header>
+
+
+@code {
+    private bool UserSignedCheck
+    {
+        get
+        {
+            // Logic to determine if the user is logged in
+            return false; // Replace with actual login check
+        }
+    }
+}
