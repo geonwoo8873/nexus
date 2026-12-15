@@ -13,32 +13,56 @@ Nexus는 유휴 PC의 자원을 활용하여 스토리지와 컴퓨팅 리소스
 
 현재 Controller Core를 중심으로 Compute, Storage, Registry 서비스를 설계 및 개발 중입니다.
 
-# 1. Web
+# 1. Web [Blazor]
 
-# 2. Server
+# 2. Server [Go --> Rust]
+
+## 2.1 Go
+
+### 2.1.1 Library Download
+
+```bash
+go mod download
+```
+
+## 2.2 Rust
+
+### 2.2.1 Library Download
+
+```bash
+cargo build
+```
 
 # 3. Infra
 
 ## 3.1 Docker
 
-```md
-# 목적:
-# - 로컬 개발
-# - Docker Compose 개발 환경 [Option: `개발 PC` --> `노트북 PC` = Context 생성 및 사용]
-# - Kubernetes 로컬 테스트 환경
-#
-# 참고 사항:
-# 1. 본 Dockerfile은 이미지 크기 최적화보다 개발자 생산성, 디버깅,
-#    그리고 빌드 검증에 우선순위를 둡니다.
-#
-# 2. 다중 단계(multi-stage) 빌드를 통한 이미지 축소, 바이너리 스트리핑,
-#    런타임 최소화 등 운영 환경을 위한 최적화 작업은
-#    Dockerfile.prod에서 별도로 처리합니다.
-#
-# 3. 환경 변수 및 비밀 정보(secrets)는 외부 설정을 통해 관리하며,
-#    가능한 한 모든 환경에서 동일하게 유지되도록 구성합니다.
-#
-# 4. 배포 및 운영 절차는 별도의 문서로 정리되어 있습니다.
+- 목적:
+  - 로컬 개발
+  - Docker Compose 개발 환경 [Option: `개발 PC` --> `노트북 PC` = Context 생성 및 사용]
+  - Kubernetes 로컬 테스트 환경
+
+- 참고 사항:
+  1. 본 Dockerfile은 이미지 크기 최적화보다 개발자 생산성, 디버깅, 그리고 빌드 검증에 우선순위를 둡니다.
+
+  2. 다중 단계(multi-stage) 빌드를 통한 이미지 축소, 바이너리 스트리핑, 런타임 최소화 등 운영 환경을 위한 최적화 작업은 Dockerfile.prod에서 별도로 처리합니다.
+
+  3. 환경 변수 및 비밀 정보(secrets)는 외부 설정을 통해 관리하며, 가능한 한 모든 환경에서 동일하게 유지되도록 구성합니다.
+
+  4. 배포 및 운영 절차는 별도의 문서로 정리되어 있습니다.
+
+### 3.1.1 Dev Compose Build
+
+```bash
+# Path: /docker
+docker compose --env-file .env.dev -f docker-compose.dev.yml up
+```
+
+### 3.1.2 Release Compose Build
+
+```bash
+# Path: /docker
+docker compose -d up
 ```
 
 ## 3.2 Kubernetes
