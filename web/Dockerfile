@@ -17,8 +17,8 @@ USER 65532:65532
 
 COPY --chown=65532:65532 --from=build /app/publish .
 
-ENV ASPNETCORE_HTTP_PORTS=5059
-EXPOSE 5059
+ENV ASPNETCORE_HTTP_PORTS=20010
+EXPOSE 20010
 
 CMD ["dotnet", "web.dll"]
 #-------------------------------[End of Multi-stage Build]----------------------------------
